@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNTITLED PROJECT · MAGICAL GIRL DATABASE</title>
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--p:#FF73B9;--hp:#FF3D9A;--lv:#BDA5FF;--pu:#8065C9;--ib:#A9E9FF;--w:#FFF9FE;--nv:#211B38;
+--ch:linear-gradient(135deg,#fff,#b9bdd6 30%,#f6f6ff 50%,#9ea3c4 75%,#fff);--px:'Galmuri11','DotGothic16','Jua',monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:14px/1.65 'Galmuri11','Jua','Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:var(--nv);background-color:#ffe6f4;
+background-image:linear-gradient(45deg,rgba(189,165,255,.22) 25%,transparent 25%,transparent 75%,rgba(189,165,255,.22) 75%),linear-gradient(45deg,rgba(189,165,255,.22) 25%,transparent 25%,transparent 75%,rgba(189,165,255,.22) 75%);background-size:44px 44px;background-position:0 0,22px 22px;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;background:repeating-linear-gradient(0deg,rgba(33,27,56,.05) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 90px rgba(128,101,201,.25)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.hd:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+.sp{position:fixed;color:#fff;text-shadow:0 0 6px var(--hp),0 0 2px var(--pu);pointer-events:none;animation:tw 2.8s ease-in-out infinite;z-index:1}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(30deg)}}
+/* window */
+.win{border:3px solid transparent;border-radius:16px;background:linear-gradient(rgba(255,249,254,.9),rgba(255,249,254,.9)) padding-box,var(--ch) border-box;box-shadow:5px 5px 0 var(--lv);margin-bottom:18px;overflow:hidden;backdrop-filter:blur(6px)}
+.tb{display:flex;align-items:center;gap:6px;padding:5px 12px;background:linear-gradient(90deg,var(--hp),var(--lv));color:#fff;font:14px var(--px);letter-spacing:.06em}
+.tb u{margin-left:auto;text-decoration:none;letter-spacing:2px}
+.wb{padding:16px}
+h1,h2,h3{font-weight:400}
+h2.t{font:22px var(--px);color:var(--pu);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.mu{color:#7a6e9c;font-size:13px}
+.q{font-size:clamp(20px,3vw,30px);text-align:center;color:var(--hp);padding:18px 8px;background:repeating-linear-gradient(135deg,#fff0f8 0 10px,#f4eeff 10px 20px);border:2px dotted var(--p);border-radius:14px;line-height:1.4}
+ul.l{padding-left:20px}ul.l li{margin:5px 0}
+.un,.ok{display:inline-block;font:11px var(--px);padding:1px 8px;border-radius:99px;white-space:nowrap}
+.un{background:var(--lv);color:#fff}.ok{background:var(--ib);color:#17506b}
+/* expandable */
+.x{border:2px dashed var(--lv);border-radius:12px;margin:8px 0;background:#fff}
+.x .hd{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;user-select:none}
+.x .hd:hover{background:#fff0f8;border-radius:10px}
+.x .hd i{margin-left:auto;font-style:normal;color:var(--pu);transition:transform .25s}
+.x .bd{display:none;padding:0 12px 12px}
+.x.open{border-style:solid;border-color:var(--p)}.x.open .bd{display:block;animation:dn .25s}.x.open .hd i{transform:rotate(180deg)}
+@keyframes dn{from{opacity:0;transform:translateY(-6px)}}
+.nt{display:block;width:100%;min-height:54px;margin-top:8px;padding:8px;border:2px solid var(--lv);border-radius:10px;background:#fbf8ff;font:inherit;font-size:13px;resize:vertical}
+input.nt{min-height:0;margin:0 0 6px}
+/* buttons */
+.b{border:2px solid var(--pu);background:linear-gradient(#fff,#e7deff);border-radius:99px;padding:5px 16px;box-shadow:2px 2px 0 var(--pu);transition:.15s}
+.b:hover{background:var(--hp);color:#fff;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--pu)}
+.b:active{transform:translate(2px,2px);box-shadow:0 0 0}
+.b.on{background:var(--hp);color:#fff}
+.b.s{padding:1px 12px;font-size:13px;margin:6px 6px 0 0}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:14px;overflow:auto;transition:opacity .7s,transform .7s}
+#gate.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.mon{width:min(560px,100%);text-align:center}
+.mon .wb{padding:26px 18px}
+.ttl{font:clamp(26px,6vw,44px) var(--px);background:linear-gradient(180deg,#fff 0,var(--p) 45%,var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px var(--pu);margin:6px 0}
+.big{font:clamp(18px,3.4vw,26px) var(--px);color:var(--pu)}
+#go{margin:20px 0 8px;font:clamp(18px,3.4vw,26px) var(--px);padding:12px 26px;border-width:3px;background:linear-gradient(#ff9fd0,var(--hp));color:#fff;animation:pl 1.6s infinite}
+@keyframes pl{50%{transform:scale(1.05)}}
+.bar{height:20px;border:3px solid var(--pu);border-radius:99px;background:#fff;overflow:hidden;margin:14px auto 6px;max-width:380px}
+.bar div{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--hp) 0 10px,var(--p) 10px 14px)}
+#ld{display:none}
+.stand{width:120px;height:14px;margin:0 auto;background:var(--ch);border-radius:0 0 12px 12px;border:2px solid #9ea3c4}
+/* app */
+#app{display:none;height:100vh;grid-template:auto 1fr/210px 1fr 290px;position:relative;z-index:2}
+#app.on{display:grid;animation:fi .8s}
+@keyframes fi{from{opacity:0;transform:translateY(14px)}}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:8px 16px;background:linear-gradient(90deg,#fff,#ffe0f1 50%,#ece4ff);border-bottom:3px solid transparent;border-image:var(--ch) 1;flex-wrap:wrap}
+header b{font:20px var(--px);color:var(--hp);display:block;line-height:1.1}
+header small{font:12px var(--px);color:var(--pu);letter-spacing:.12em}
+#clk{font:22px var(--px);background:var(--nv);color:var(--ib);padding:1px 12px;border-radius:8px;box-shadow:inset 0 0 8px #000}
+.on-s{font:13px var(--px);color:var(--pu)}.on-s::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#4ee6a0;box-shadow:0 0 8px #4ee6a0;margin-right:6px;animation:tw 1.6s infinite}
+.sp1{margin-left:auto;display:flex;gap:8px;align-items:center}
+#mb{display:none}
+nav{padding:14px 10px;overflow:auto;background:rgba(255,255,255,.4);border-right:2px dashed var(--lv)}
+nav button{display:block;width:100%;text-align:left;margin:0 0 8px;padding:9px 12px;border:2px solid transparent;border-radius:12px;background:linear-gradient(#fff,#fff) padding-box,var(--ch) border-box;font-size:14px;transition:.18s}
+nav button:hover{transform:translateX(5px);background:linear-gradient(#ffe0f1,#ffe0f1) padding-box,var(--ch) border-box}
+nav button.on{background:linear-gradient(135deg,var(--hp),var(--pu)) padding-box,var(--ch) border-box;color:#fff;box-shadow:3px 3px 0 var(--lv);transform:translateX(8px)}
+nav button.on::before{content:"♥ "}
+nav .hm{margin-top:14px;background:linear-gradient(var(--ib),var(--ib)) padding-box,var(--ch) border-box}
+main{overflow:auto;padding:18px;scroll-behavior:smooth}
+main>.pg{animation:pgi .45s;max-width:980px;margin:auto}
+@keyframes pgi{from{opacity:0;transform:translateX(24px) scale(.98)}}
+aside{overflow:auto;padding:16px 14px;background:rgba(255,255,255,.4);border-left:2px dashed var(--lv)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.sc{border:none;text-align:left;padding:10px;border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--lv);border:2px solid var(--lv);transition:.18s}
+.sc:hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--hp);box-shadow:5px 5px 0 var(--hp)}
+.sc.arch{filter:saturate(.3);opacity:.8}
+.sc b{font:17px var(--px);display:block;color:var(--pu)}
+.sc small{color:#7a6e9c}
+/* slot */
+.slot{position:relative;display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:3/2;border:3px dashed var(--pu);border-radius:14px;overflow:hidden;background-color:#faf6ff;background-image:linear-gradient(45deg,#efe7ff 25%,transparent 25%,transparent 75%,#efe7ff 75%),linear-gradient(45deg,#efe7ff 25%,transparent 25%,transparent 75%,#efe7ff 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.slot.big{aspect-ratio:16/10;min-height:300px}
+.slot>span{border-right:2px dashed var(--lv);display:flex;align-items:flex-end;justify-content:center;padding:6px;font:12px var(--px);color:var(--pu)}
+.slot>span:nth-child(3){border:0}
+.slot>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:clamp(13px,2vw,18px) var(--px);color:var(--pu);background:radial-gradient(#fff9 30%,transparent 70%);pointer-events:none}
+.slot>div small{font-size:12px;color:var(--hp)}
+.th{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;border:2px dashed var(--lv);border-radius:10px;margin-bottom:8px;font:11px var(--px);color:var(--pu);background:repeating-linear-gradient(45deg,#faf6ff 0 8px,#efe7ff 8px 16px)}
+.stamp{display:inline-block;transform:rotate(-4deg);border:2px solid var(--hp);color:var(--hp);padding:0 8px;font:12px var(--px);border-radius:4px}
+/* phone */
+.phone{width:100%;max-width:310px;margin:0 auto 16px;border:6px solid transparent;border-radius:34px;background:linear-gradient(var(--w),var(--w)) padding-box,var(--ch) border-box;box-shadow:6px 6px 0 var(--lv);overflow:hidden}
+.ps{display:flex;justify-content:space-between;padding:6px 16px;background:var(--nv);color:var(--ib);font:12px var(--px)}
+.pb{padding:10px;height:470px;overflow:auto;background:linear-gradient(#fff0f8,#f1eaff)}
+.pb.short{height:340px}
+.pt{display:flex;background:var(--nv)}
+.pt button{flex:1;border:0;background:none;color:#cfc3ff;font:11px var(--px);padding:9px 0}
+.pt button:hover{color:#fff;background:#3a3060}
+.pt button.on{background:var(--hp);color:#fff}
+.bub{background:#fff;border:2px solid var(--lv);border-radius:4px 16px 16px 16px;padding:8px 12px;margin:6px 0;font-size:13px;max-width:92%}
+.bub.me{margin-left:auto;background:var(--ib);border-radius:16px 4px 16px 16px}
+.px{font:11px var(--px);color:var(--pu)}
+.rk{display:flex;gap:8px;align-items:center}.rk em{font:16px var(--px);color:var(--hp);font-style:normal}
+/* memo */
+.mm{border:2px solid var(--lv);border-left:8px solid var(--lv);border-radius:12px;background:#fff;padding:10px 12px;margin:10px 0}
+.mm.C{border-color:var(--ib);border-left-color:#3bbbe6}
+.mh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mh small{margin-left:auto;color:#7a6e9c}
+.sel,.fi{font:inherit;padding:7px 10px;border:2px solid var(--lv);border-radius:10px;background:#fff;width:100%;margin-bottom:8px}
+@media(max-width:1050px){
+body{overflow:auto}
+#app{height:auto;min-height:100vh;grid-template:auto auto auto/1fr}
+nav{display:none;border:0}nav.show{display:block}
+#mb{display:inline-block}
+main{overflow:visible}aside{overflow:visible;border:0}
+.two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="gate">
+ <div class="mon">
+  <div class="win">
+   <div class="tb">♡ MAGICAL GIRL DATABASE<u>_ □ ×</u></div>
+   <div class="wb">
+    <div class="px" style="font-size:13px">PROJECT ARCHIVE · 가제</div>
+    <div class="ttl">UNTITLED PROJECT</div>
+    <div class="big">WELCOME TO THE<br>MAGICAL GIRL DATABASE</div>
+    <p style="margin-top:8px;color:var(--hp)">A little miracle is waiting for you.</p>
+    <button class="b" id="go">ENTER THE SYSTEM ♡</button>
+    <div id="ld"><div class="bar"><div id="lb"></div></div><div class="px" id="lt" style="font-size:15px">CONNECTING...</div></div>
+   </div>
+  </div>
+  <div class="stand"></div>
+ </div>
+</section>
+
+<div id="app">
+ <header>
+  <button class="b" id="mb">☰ MENU</button>
+  <div><b>UNTITLED PROJECT</b><small>MAGICAL GIRL ARCHIVE</small></div>
+  <span id="hh"></span>
+  <div class="sp1"><span class="on-s">CONNECTED</span><span id="clk">00:00:00</span></div>
+ </header>
+ <nav id="nv"></nav>
+ <main id="mn"></main>
+ <aside id="sd"></aside>
+</div>
+
+<script>
+/* ====== 기본 유틸 ====== */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let N={},M=[];
+try{N=JSON.parse(localStorage.getItem('mg_n')||'{}');M=JSON.parse(localStorage.getItem('mg_m')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('mg_n',JSON.stringify(N));localStorage.setItem('mg_m',JSON.stringify(M))}catch(e){}};
+const note=k=>`<textarea class="nt" data-k="${k}" placeholder="✎ 메모 / 확정되면 내용을 적어 두세요">${esc(N[k]||'')}</textarea>`;
+const UN='<span class="un">UNCONFIRMED</span>',OK='<span class="ok">CONFIRMED</span>';
+const NONE='<p class="mu">UNCONFIRMED — 아직 확정되지 않은 항목입니다. 아래에 메모를 남길 수 있어요.</p>';
+/* 펼침 카드: X(저장키, 제목, 확정여부, 본문) */
+const X=(k,t,ok,body,open)=>`<div class="x${open?' open':''}"><div class="hd" tabindex="0">${ok?OK:UN}<b>${t}</b><i>▼</i></div><div class="bd">${body||NONE}${note(k)}</div></div>`;
+const PX=(t,b)=>`<div class="x"><div class="hd" tabindex="0"><b>${t}</b><i>▼</i></div><div class="bd">${b}</div></div>`;
+const W=(t,b)=>`<div class="win"><div class="tb">${t}<u>_ □ ×</u></div><div class="wb">${b}</div></div>`;
+const px=(c='#FF3D9A',s=3)=>{const m=['0110110','1111111','1111111','0111110','0011100','0001000'];let r='';m.forEach((y,i)=>[...y].forEach((v,j)=>{if(v==='1')r+=`<rect x="${j*s}" y="${i*s}" width="${s}" height="${s}"/>`}));return `<svg width="${7*s}" height="${6*s}" fill="${c}" style="vertical-align:middle">${r}</svg>`};
+const slot=(big)=>`<div class="slot${big?' big':''}"><span>FRONT</span><span>SIDE</span><span>BACK</span><div>CHARACTER DESIGN SLOT<small>FRONT / SIDE / BACK</small>IMAGE NOT UPLOADED</div></div>`;
+const list=a=>`<ul class="l">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+/* ====== 데이터 (여기만 고치면 내용 수정 가능) ====== */
+const FIELDS=['프로필','외관','성격','소망','능력','관계','서사','메모'];
+const CH=[
+{id:'i',tag:'주인공 · 플레이어 캐릭터',f:[
+ {n:'아이',e:'Ai',l:'이 이야기의 주인공이자 플레이어 그 자체.',d:{'프로필':'플레이어 아바타나 별도의 플레이어 캐릭터는 없으며, 아이가 곧 플레이어 캐릭터. (세부 프로필은 미정)','관계':'마리아가 곁에 있다. 최종 보스를 최종적으로 구원하려는 인물.','서사':'최종적으로 최종 보스를 구원하려 한다.'}},
+ {n:'퓨어 세라픽',e:'Pure Seraphic',l:'아이가 변신한 모습.',d:{'프로필':'아이가 변신한 모습.','관계':'아이의 변신 모습.'}}]},
+{id:'ma',tag:'아이의 곁에 있는 마법소녀',f:[
+ {n:'마리아',e:'Maria',l:'아이의 곁에 있는 마법소녀.',d:{'관계':'아이의 곁에 있다.'}},
+ {n:'아스트레아',e:'Astraea',l:'마리아가 변신한 모습.',d:{'프로필':'마리아가 변신한 모습.','관계':'마리아의 변신 모습.'}}]},
+{id:'p',tag:'그림을 그리고 싶은 여자아이',f:[
+ {n:'페넬로페',e:'Penelope',l:'그림을 그리고 싶어 하는 여자아이.',d:{'프로필':'그림을 그리고 싶어 하는 여자아이.','소망':'그림을 그리고 싶은 소망이 매우 강하다.','능력':'평상시에는 마법을 사용할 수 없고, 변신해야 마법을 사용할 수 있다.','관계':'변신하면 러블리 로즈가 된다.','서사':'그림에 재능이 없다고 느끼고 있다. 많은 시간을 투자해도 현실에서는 그림 실력이 형편없다.'}},
+ {n:'러블리 로즈',e:'Lovely Rose',l:'거대한 붓으로 무엇이든 그려 현실에 구현하는 자유로운 예술가.',d:{'프로필':'페넬로페가 변신한 모습.','외관':'자유로운 예술가의 모습. 거대한 붓을 사용한다.','소망':'변신은 되고 싶은 자기 자신의 모습이 현실로 구현되는 기적이다. (시스템 공통 설정)','능력':'무엇이든 그림으로 그려 현실에 구현하는 마법. 거대한 붓을 사용한다.','관계':'페넬로페의 변신 모습.'}}]}
+];
+const SITE=['HOME','RANKING','REWARD','HUNT','CONTRACT'];
+const CHAP=['STORY OVERVIEW','CHAPTER 01','CHAPTER 02','CHAPTER 03','FINAL CHAPTER','ENDING'];
+const MENU=[['home','HOME'],['world','WORLD'],['sys','MAGICAL GIRL SYSTEM'],['chars','CHARACTERS'],['org','ORGANIZATION'],['story','STORY'],['game','GAME DESIGN'],['site','SYSTEM SITE'],['memo','MEMO']];
+let cur='home',cd=null,cf=0,wt='HOME',editId=null,LOG=[];
+
+/* ====== 페이지 ====== */
+const V={
+home(){return W('♡ HOME',`<div class="ttl" style="font-size:clamp(24px,5vw,40px)">UNTITLED PROJECT</div>
+ <p>마법소녀 세계관 아카이브에 오신 걸 환영합니다. 이곳은 작품의 세계관 · 캐릭터 · 시스템을 정리하고 계속 고쳐 나가기 위한 작업용 데이터베이스입니다.</p><br>
+ <div class="q">나는 나인 채로<br>살아가도 괜찮을까?</div><br>
+ </div>`)+
+ W('★ QUICK ACCESS',`<div class="grid">${MENU.slice(1).map(m=>`<button class="sc" data-go="${m[0]}"><b>${m[1]}</b><small>열기 ♡</small></button>`).join('')}</div>`)},
+world(){return W('♡ WORLD / 세계관 개요',`<div class="q">나는 나인 채로 살아가도 괜찮을까?</div><br>`+
+ list(['마법소녀가 존재하는 세계.','마법소녀는 자신이 되고 싶은 모습을 현실에 구현하는 존재다.','마법은 꿈과 소망을 실현하는 기적이지만, 동시에 사용자의 신체와 존재를 잠식한다.','마법소녀의 역할이 사라지면 자기 자신이라는 존재도 잃을 위험이 있다.','마법소녀가 되는 일은 후천적인 소망과 관련되어 있다.'])+
+ `<p class="mu" style="margin-top:8px">※ 아직 확정되지 않은 설정은 확정된 것처럼 쓰지 않습니다.</p>`)+
+ W('★ 마법의 기원 (논의 중)',list(['마법은 태고적부터 존재했을 가능성이 있다.','인간의 소망과 마법의 관계는 아직 확정되지 않았다.','마법소녀 시스템이 어떤 방식으로 만들어졌는지도 논의 중이다.'])+'<br>'+
+ [['o1','마법의 최초 기원'],['o2','마법의 발현 조건'],['o3','마법과 인간의 소망의 관계'],['o4','최초의 마법소녀'],['o5','시스템의 창조자']].map(a=>X(a[0],a[1],0)).join(''))},
+sys(){return W('✦ MAGICAL GIRL SYSTEM',`<h2 class="t">CONFIRMED</h2>`+[
+ ['마법소녀가 되는 조건','선천적인 혈통이 아니라 후천적인 요소와 관련된다.'],
+ ['변신','되고 싶은 자기 자신의 모습이 현실로 구현되는 기적이다.'],
+ ['마법 사용 조건','평상시에는 마법을 사용할 수 없고, 변신해야 마법을 사용할 수 있다.'],
+ ['마법의 대가','마법을 사용할수록 신체와 존재가 마법에 잠식된다.'],
+ ['역할과 존재','마법소녀의 역할이 사라지면 자기 자신이라는 존재도 사라질 수 있다.']].map((a,i)=>X('sc'+i,a[0],1,`<p>${a[1]}</p>`)).join(''))+
+ W('? UNCONFIRMED',[['변신 자격의 구체적인 조건'],['변신 아이템의 역할'],['마법의 대가가 발생하는 원리'],['마법소녀의 존재를 유지하는 조건'],['완전히 잠식되었을 때의 변화']].map((a,i)=>X('su'+i,a[0],0)).join(''))},
+chars(){
+ if(!cd)return W('♡ CHARACTERS',`<p class="mu" style="margin-bottom:12px">카드를 눌러 상세 페이지를 엽니다. 변신하는 캐릭터는 안에서 변신 모습을 볼 수 있어요. 이미지는 아직 업로드되지 않았습니다.</p><div class="grid">${CH.map(c=>{const f=c.f[0];return `<button class="sc${c.arch?' arch':''}" data-ch="${c.id}"><div class="th">IMAGE<br>NOT UPLOADED</div><b>${f.n}</b><small>${f.e}</small><br>${c.arch?'<span class="stamp">ARCHIVED</span>':c.f.length>1?`<small>✦ 변신: ${c.f[1].n}</small>`:`<small>${c.tag}</small>`}</button>`}).join('')}</div>`);
+ const c=CH.find(x=>x.id===cd),f=c.f[cf]||c.f[0],big=c.id==='b';
+ return `<button class="b" data-back style="margin-bottom:12px">◀ 목록으로</button>`+W('♡ CHARACTER / '+f.e.toUpperCase(),
+ (c.f.length>1?`<div style="margin-bottom:14px">${c.f.map((x,i)=>`<button class="b${i===cf?' on':''}" data-cf="${i}">${i?'✦':'♡'} ${x.n}</button>`).join(' ')}<p class="mu" style="margin-top:6px">버튼을 눌러 변신한 모습을 볼 수 있어요.</p></div>`:'')+
+ `<h2 class="t" style="font-size:30px">${f.n} <small class="mu">${f.e}</small> ${c.arch?'<span class="stamp">과거 설정 참고용</span>':''}</h2><p>${f.l}</p><br>${slot(big)}<br>`+
+ `<div class="two"><div>${FIELDS.slice(0,4).map(k=>fld(f,c.id+(cf?'t':''),k)).join('')}</div><div>${FIELDS.slice(4).map(k=>fld(f,c.id+(cf?'t':''),k)).join('')}</div></div>`)},
+org(){
+  return W('☠ ORGANIZATION / 최종 보스',`${slot(true)}<br>`+list(['완전히 마법에 잠식된 마법소녀들이 하나로 합쳐진 거대한 존재. 여러 마법소녀가 뭉쳐진 인외 존재와 같다.','오랫동안 합쳐져 있었으며, 새로운 마법소녀들을 계속 끌어들여 팽창한다.','끌어들이는 과정에서 절망과 고통도 거대해진다.','자신의 정체성을 잃어버렸으며, 자신이 누구인지 찾고 싶어 한다.','궁극적인 소망은 진정한 자기 자신으로 거듭나는 것.','주인공 아이가 최종적으로 구원하려는 존재.'])+
+ ``)+
+ W('✦ 간부',`<p>보스에게서 분리된 일부 존재들.</p>`+list(['마법소녀 시스템은 희망이 아니라고 생각한다.','마법소녀들이 더 고통받기 전에 죽이는 것이 구원이라고 믿는다.','자신들의 행동을 영원한 안식을 선사하는 일이라고 여긴다.','단순한 악의가 아니라 나름의 구원관을 가진 존재들이다.'])+
+ `<br><div class="grid">${[1,2,3,4,5,6].map(i=>`<div class="sc"><div class="th">IMAGE<br>NOT UPLOADED</div><input class="nt fi" data-k="ex_n${i}" value="${esc(N['ex_n'+i]||'')}" placeholder="간부 ${i} 이름 (미정)">${note('ex_t'+i)}</div>`).join('')}</div>`)+
+ W('? 조직의 목적 (미정)',['보스가 마법소녀들을 끌어들이는 구체적인 이유','마법소녀 시스템을 만든 경위','웹사이트와 조직의 관계','간부들이 분리된 이유','아이와 보스의 최종 대립 과정'].map((t,i)=>X('og'+i,t,0)).join(''))},
+story(){return W('✉ STORY',`<p class="mu" style="margin-bottom:10px">스토리는 아직 완성되지 않았습니다. 챕터 제목과 줄거리는 임의로 만들지 않았어요.</p>`+phone('MESSENGER · STORY',`<div class="bub">📩 ARCHIVE: 챕터를 눌러 열어 보세요.</div>`+CHAP.map((c,i)=>`<div class="bub" style="max-width:100%;padding:0;border-radius:14px">${X('st'+i,c,i===0?0:0,i===0?'<p>확정된 방향: 주인공 아이가 최종적으로 최종 보스를 구원하려 한다.</p>':'<p>줄거리 미정.</p>')}</div>`).join(''),'')) },
+game(){return W('♪ GAME DESIGN / 현재 방향',list(['주인공 아이의 시점으로 진행.','플레이어 아바타나 별도의 플레이어 캐릭터는 없음 — 아이가 곧 플레이어 캐릭터.','비주얼 노벨 및 스토리 어드벤처 요소.','RPG 또는 액션 RPG 요소.','일상과 캐릭터 교류 요소.']))+
+ W('? 시스템 (미정)',['장르','기본 플레이 루프','일상 파트','전투 파트','변신 연출','성장 시스템','인터랙션','엔딩'].map((t,i)=>X('gm'+i,t,0)).join(''))},
+site(){return W('☎ SYSTEM SITE — 가상 플랫폼',`<p class="mu" style="margin-bottom:10px">세계관 속 비밀 운영 시스템을 열람하는 연출 화면입니다. 실제 로그인이 아닙니다.</p>`+phone('MAGICAL GIRL SYSTEM',siteBody(),SITE.map(t=>`<button data-wt="${t}" class="${t===wt?'on':''}">${t}</button>`).join('')))},
+memo(){return W('✎ MEMO',`<input class="fi" id="mt" placeholder="제목"><textarea class="fi" id="mc" rows="4" placeholder="내용"></textarea>
+ <select class="sel" id="my"><option value="I">IDEA — 아이디어 메모</option><option value="C">CONFIRMED — 확정 설정</option></select>
+ <button class="b" id="ms">메모 추가</button> <button class="b" id="mx" style="display:none">수정 취소</button>`)+W('★ MEMO LIST',`<div id="ml"></div>`)}
+};
+function fld(f,id,k){const v=f.d[k];
+ if(k==='메모')return `<div class="x open"><div class="hd"><span class="ok">MEMO</span><b>${k}</b></div><div class="bd">${note(id+'_memo')}</div></div>`;
+ return X(id+'_'+k,k,!!v,v?`<p>${v}</p>`:'',1)}
+function phone(t,body,tabs){return `<div class="phone"><div class="ps"><span>▮▮▮ ${t}</span><span>♥ 100%</span></div><div class="pb">${body}</div>${tabs?`<div class="pt">${tabs}</div>`:''}</div>`}
+function siteBody(){
+ if(wt==='HOME')return `<div class="bub">WELCOME, MAGICAL GIRL ♡<br>A little miracle is waiting for you.</div><div class="bub me">ACCOUNT: UNCONFIRMED<br>STATUS: UNCONFIRMED</div>`+PX('RECENT NOTIFICATION','<p>DATA NOT FOUND</p>')+`<p class="px" style="margin:10px 0 4px">SHORTCUT</p>`+SITE.slice(1).map(t=>`<button class="b s" data-wt="${t}">${t}</button>`).join('');
+ if(wt==='RANKING')return `<p class="px">MAGICAL GIRL RANKING</p><p class="mu">※ 순위·점수는 미정 (SAMPLE SLOTS)</p>`+[1,2,3,4,5].map(i=>X('rk'+i,`<span class="rk"><em>#${i}</em> NAME SLOT</span>`,0)).join('');
+ if(wt==='REWARD')return `<p class="px">THIS MONTH'S REWARD</p><p class="mu">※ 보상 내용·획득 조건은 미정</p>`+[1,2,3].map(i=>X('rw'+i,'REWARD SLOT '+i,0,'<p>보상: UNCONFIRMED<br>획득 조건: UNCONFIRMED</p>')).join('');
+ if(wt==='HUNT')return `<p class="px">TARGET LIST</p><p class="mu">※ 마녀사냥이 무엇을 의미하는지는 아직 확정되지 않았습니다.</p>`+[1,2,3].map(i=>X('ht'+i,'TARGET '+i+' — DATA NOT FOUND',0,'<p>대상 정보: UNCONFIRMED<br>임무 상세: UNCONFIRMED</p>')).join('');
+ return `<p class="px">CONTRACT</p><p class="mu">※ 계약 규칙은 미정</p>`+['계약이란','마법소녀가 되는 절차','계약의 조건','계약의 대가'].map((t,i)=>X('ct'+i,t,0)).join('')}
+
+/* ====== 라우팅 ====== */
+function go(v){cur=v;
+ $('#nv').classList.remove('show');
+ renderNav();$('#mn').innerHTML=`<div class="pg">${V[v]()}</div>`;$('#mn').scrollTop=0;scrollTo(0,0);
+ if(v==='memo')memos();
+ LOG.unshift(clock().slice(0,5)+' VIEWED '+MENU.find(m=>m[0]===v)[1]);LOG=LOG.slice(0,4);side()}
+function renderNav(){$('#nv').innerHTML=MENU.map(m=>`<button data-go="${m[0]}" class="${m[0]===cur?'on':''}">${m[1]}</button>`).join('')+`<button class="hm" id="hm">⌂ BACK TO GATE</button>`}
+function side(){$('#sd').innerHTML=phone('SYSTEM',
+ PX('🔔 SYSTEM NOTIFICATION','<p>DATA NOT FOUND</p>')+
+ PX('● CURRENT STATUS','<p>ARCHIVE: ONLINE<br>WORLD DATA: UNCONFIRMED</p>')+
+ PX('☰ RECENT LOG',`<p class="mu">${LOG.length?LOG.join('<br>'):'NO LOG'}</p>`)+
+ PX('✉ NEW MESSAGE','<p>UNCONFIRMED</p>')+
+ PX('♡ SYSTEM MESSAGE','<p>A little miracle is waiting for you.</p>'),'').replace('class="pb"','class="pb short"')}
+function memos(){const l=$('#ml');if(!l)return;
+ l.innerHTML=M.length?M.slice().reverse().map(m=>`<div class="mm ${m.t}"><div class="mh">${m.t==='C'?OK:'<span class="un">IDEA</span>'}<b>${esc(m.ti||'(제목 없음)')}</b><small>${m.d}</small></div><p style="margin-top:6px">${esc(m.c).replace(/\n/g,'<br>')}</p><button class="b s" data-me="${m.id}">수정</button><button class="b s" data-md="${m.id}">삭제</button></div>`).join(''):'<p class="mu">DATA NOT FOUND — 첫 메모를 남겨 보세요.</p>'}
+const clock=()=>new Date().toLocaleTimeString('ko-KR',{hour12:false});
+
+/* ====== 이벤트 ====== */
+document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);
+ let el;
+ if(el=c('[data-go]'))return go(el.dataset.go);
+ if(el=c('[data-ch]')){cd=el.dataset.ch;cf=0;return go('chars')}
+ if(el=c('[data-cf]')){cf=+el.dataset.cf;const y=$('#mn').scrollTop;go('chars');$('#mn').scrollTop=y;return}
+ if(c('[data-back]')){cd=null;cf=0;return go('chars')}
+ if(el=c('[data-wt]')){wt=el.dataset.wt;const y=$('#mn').scrollTop;go('site');$('#mn').scrollTop=y;return}
+ if(el=c('.x .hd'))return el.parentElement.classList.toggle('open');
+ if(c('#hm'))return gate();
+ if(c('#ms')){const ti=$('#mt').value.trim(),co=$('#mc').value.trim();if(!ti&&!co)return $('#mt').focus();
+  const ty=$('#my').value;
+  if(editId){const m=M.find(x=>x.id===editId);Object.assign(m,{ti,c:co,t:ty})}else M.push({id:Date.now(),ti,c:co,t:ty,d:new Date().toLocaleDateString('ko-KR')});
+  editId=null;$('#mt').value=$('#mc').value='';$('#ms').textContent='메모 추가';$('#mx').style.display='none';save();return memos()}
+ if(c('#mx')){editId=null;$('#mt').value=$('#mc').value='';$('#ms').textContent='메모 추가';$('#mx').style.display='none';return}
+ if(el=c('[data-me]')){const m=M.find(x=>x.id==el.dataset.me);editId=m.id;$('#mt').value=m.ti;$('#mc').value=m.c;$('#my').value=m.t;$('#ms').textContent='수정 저장';$('#mx').style.display='inline-block';return $('#mt').focus()}
+ if(el=c('[data-md]')){if(confirm('이 메모를 삭제할까요?')){M=M.filter(x=>x.id!=el.dataset.md);save();memos()}}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('hd')){e.preventDefault();e.target.parentElement.classList.toggle('open')}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){N[k]=e.target.value;save()}});
+$('#mb').onclick=()=>$('#nv').classList.toggle('show');
+
+/* ====== 입장 / 로딩 ====== */
+const MSG=['CONNECTING...','CHECKING ACCESS...','LOADING ARCHIVE...','WELCOME!'];
+$('#go').onclick=()=>{$('#go').style.display='none';$('#ld').style.display='block';
+ MSG.forEach((m,i)=>setTimeout(()=>{$('#lt').textContent=m;$('#lb').style.width=((i+1)*25)+'%'},i*650));
+ setTimeout(()=>{$('#gate').classList.add('out');$('#app').classList.add('on');cd=null;go('home')},MSG.length*650+300)};
+function gate(){$('#app').classList.remove('on');const g=$('#gate');g.classList.remove('out');$('#go').style.display='';$('#ld').style.display='none';$('#lb').style.width='0';$('#lt').textContent=MSG[0]}
+/* 장식 */
+const ol='filter:drop-shadow(1px 0 0 #211B38) drop-shadow(-1px 0 0 #211B38) drop-shadow(0 1px 0 #211B38) drop-shadow(0 -1px 0 #211B38)';
+$('#hh').innerHTML=[['#FFFFFF',1],['#111111',0],['#FFFFFF',1]].map(h=>px(h[0],3).replace('<svg ','<svg style="'+(h[1]?ol:'')+';vertical-align:middle;margin-right:4px" ')).join('');
+setInterval(()=>$('#clk').textContent=clock(),1000);$('#clk').textContent=clock();
+for(let i=0;i<16;i++){const s=document.createElement('span');s.className='sp';s.textContent=i%3?'✦':'♥';
+ s.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*94}%;font-size:${10+Math.random()*16}px;animation-delay:${Math.random()*3}s`;document.body.appendChild(s)}
+</script>
+</body>
+</html>
